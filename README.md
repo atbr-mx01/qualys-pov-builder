@@ -4,4 +4,4 @@ Bilingual (EN/ES) Proof of Value builder for Qualys products: pick products, use
 
 Everything runs in the browser. PoV data is kept only in your browser's local storage; nothing is sent to a server.
 
-Hosted with GitHub Pages: open `index.html` or the Pages URL.
+Live site (GitHub Pages): https://atbr-mx01.github.io/qualys-pov-builder/

@@ -419,7 +419,7 @@ plan:["Journey and milestones","Recorrido e hitos"],del:["Deliverables","Entrega
 signoff:["Sign-off","Aprobación"],preview:["Preview","Vista previa"],doccontrol:["Document control","Control del documento"],
 products:["Products under evaluation","Productos en evaluación"],pickhint:["Pick one or more. Use cases, deliverables, prerequisites and glossary load for each product.","Seleccione uno o más. Se cargan casos de uso, entregables, prerrequisitos y glosario por producto."],
 customer:["Customer","Cliente"],domain:["Customer domain","Dominio del cliente"],industry:["Industry","Industria"],country:["Country / region","País / región"],
-rvp:["Qualys RVP","RVP de Qualys"],ae:["Qualys Account Executive","Ejecutivo de cuenta de Qualys"],ssa:["Qualys Solutions Architect","Arquitecto de soluciones de Qualys"],tam:["Qualys TAM","TAM de Qualys"],
+rvp:["Qualys Country Manager","Country Manager de Qualys"],ae:["Qualys Account Executive","Ejecutivo de cuenta de Qualys"],ssa:["Qualys Solutions Architect","Arquitecto de soluciones de Qualys"],tam:["Qualys TAM (Technical Account Manager)","TAM de Qualys (Technical Account Manager)"],
 ucowner:["Owner","Responsable"],owner:["Document owner","Responsable del documento"],start:["Evaluation start","Inicio de la evaluación"],end:["Evaluation end","Fin de la evaluación"],version:["Version","Versión"],
 footer:["Footer line","Línea de pie de página"],tplh:["PowerPoint template","Plantilla de PowerPoint"],tplhint:["Load your PoV .pptx once. The PowerPoint export then fills your own template, keeping its fonts, design and logos. It stays saved in this browser.","Cargue una vez su .pptx de PoV. La exportación a PowerPoint usará su propia plantilla, con sus fuentes, diseño y logos. Queda guardada en este navegador."],tplnone:["No template loaded: the export uses the built-in look.","Sin plantilla: la exportación usa el diseño integrado."],tplup:["Load template","Cargar plantilla"],tplrep:["Replace","Reemplazar"],light:["Light","Claro"],dark:["Dark","Oscuro"],auto:["Auto","Auto"],kit:["Prerequisites kit","Kit de prerrequisitos"],kithint:["A separate prerequisites document for each selected module, plus a ready-to-send email. Tick items as the customer completes them; the email only lists what is still pending.","Un documento de prerrequisitos separado por cada módulo seleccionado, y un correo listo para enviar. Marque los puntos que el cliente complete; el correo solo lista lo pendiente."],predoc:["Download prerequisites (.docx)","Descargar prerrequisitos (.docx)"],email:["Prerequisites email","Correo de prerrequisitos"],emailhint:["Edit freely before sending, then attach the prerequisites document.","Edítelo libremente antes de enviar y adjunte el documento de prerrequisitos."],copyemail:["Copy email","Copiar correo"],openmail:["Open in mail app","Abrir en el correo"],regen:["Regenerate","Regenerar"],mailnote:["If the mail app does not open from here, use Copy email and paste it into Outlook.","Si la aplicación de correo no se abre desde aquí, use Copiar correo y péguelo en Outlook."],theme:["Deck title (cover)","Título de la presentación (portada)"],qlogo:["Qualys logo","Logo de Qualys"],clogo:["Customer logo","Logo del cliente"],upl:["Upload image","Subir imagen"],rm:["Remove","Quitar"],logos:["Logos for the exports","Logos para las exportaciones"],logohint:["PNG or JPG. Used on the PowerPoint cover and roles slide and on the Word cover. Without one, the text wordmark is used.","PNG o JPG. Se usan en la portada y la diapositiva de roles de PowerPoint y en la portada de Word. Sin imagen se usa el texto."],status:["PoV status","Estado de la PoV"],platform:["Qualys platform (POD)","Plataforma Qualys (POD)"],
 sel:["Select","Seleccionar"],name:["Name","Nombre"],role:["Role","Rol"],email:["Email","Correo"],add:["Add","Agregar"],addp:["Add person","Agregar persona"],
@@ -459,11 +459,14 @@ const PODS=["US1","US2","US3","US4","GOV1","EU1","EU2","EU3","IN1","CA1","AE1","
 const SECS=[["doccontrol","doccontrol"],["brief","brief"],["team","team"],["scope","scope"],["uc","uc"],["plan","plan"],["del","del"],["signoff","signoff"],["gl","gl"]];
 const NAVS=["cover","team","brief","scope","kit","uc","plan","del","gl","preview"];
 const KEY="qpov-builder-v1";
-const blank=()=>({lang:"en",products:["vmdr"],cover:{customer:"",domain:"",industry:"",country:"",rvp:"",ae:"",ssa:"Alisson Tibes",tam:"",owner:"",start:"",end:"",version:"0.1",footer:"",status:"0",pod:""},
+const blank=()=>({lang:"en",products:["vmdr"],cover:{customer:"",domain:"",industry:"",country:"",rvp:"Jose Ramirez",ae:"",ssa:"Alisson Tibes",tam:"",owner:"",start:"",end:"",version:"0.1",footer:"",status:"0",pod:""},
 qteam:[{name:"",role:"",email:""}],cteam:[{name:"",role:"",email:""}],summary:"",drivers:{},env:{onprem:"",cloudw:"",ctr:"",apps:"",ext:""},inscope:"",outscope:"",
 sources:[],logos:{},pre:{},uc:{},custom:{},del:{},extraDel:"",ms:STAGES.map(()=>({name:"",start:"",end:"",st:"0",c:""})),secs:Object.fromEntries(SECS.map(s=>[s[0],true])),nav:"cover"});
+const CM_NAME="Jose Ramirez",AES=[["Rodrigo Moreno","rmoreno@qualys.com"],["Rafael Nolasco","rnolasco@qualys.com"]],TAMS=[["Alejandro Arriaga","aarriaga@qualys.com"],["Alejandro Rodriguez","arodriguez@qualys.com"]];
+const qmail=(l,n)=>(l.find(x=>x[0]===n)||[])[1]||"";
+const qcore=()=>{const c=S.cover;return [[CM_NAME,"Country Manager",""],[c.ae,"Account Executive",qmail(AES,c.ae)],[c.ssa||"Alisson Tibes","Security Solutions Architect",""],[c.tam,"Technical Account Manager",qmail(TAMS,c.tam)]].filter(r=>r[0])};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-S=Object.assign(blank(),S||{});if(!S.cover.ssa)S.cover.ssa="Alisson Tibes";
+S=Object.assign(blank(),S||{});if(!S.cover.ssa)S.cover.ssa="Alisson Tibes";S.cover.rvp=CM_NAME;
 const applyTheme=()=>{const r=document.documentElement;if(S.theme)r.dataset.theme=S.theme;else delete r.dataset.theme};
 const L=()=>S.lang==="es"?1:0;const t=k=>(T[k]||[k,k])[L()];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -510,7 +513,7 @@ function model(){
   const dr=Object.keys(S.drivers).filter(k=>S.drivers[k]);if(dr.length){B.push({h:2,text:t("drivers")});B.push({ul:dr.map(k=>DRIVERS[k][L()])})}
   const ob=objectives();if(ob.length){B.push({h:2,text:t("objectives")});B.push({ol:ob.map(u=>`${u.t} (${u.p.name}): ${u.c}`)})}}
  if(on("team")){H("team");const tr=a=>a.filter(r=>r.name||r.role||r.email).map(r=>[r.name,r.role,r.email]);
-  const q=[[c.rvp,"Regional Vice President",""],[c.ae,"Account Executive",""],[c.ssa,"Security Solutions Architect",""],[c.tam,"TAM",""]].filter(r=>r[0]).concat(tr(S.qteam));
+  const q=qcore().concat(tr(S.qteam));
   B.push({h:2,text:t("qteam")});B.push({table:{head:[t("name"),t("role"),t("email")],rows:q.length?q:[["","",""]]}});
   B.push({h:2,text:t("cteam")});const cc=tr(S.cteam);B.push({table:{head:[t("name"),t("role"),t("email")],rows:cc.length?cc:[["","",""]]}})}
  if(on("scope")){H("scope");B.push({p:`${t("products")}: ${sel().map(p=>p.full).join("; ")}`});
@@ -570,7 +573,7 @@ function preModel(){const B=[],c=S.cover,due=fmtD(c.start)||(L()?"Antes del inic
  B.push({h:1,text:`${++n}. ${L()?"Referencias":"References"}`});
  B.push({ul:["Qualys platform identification: https://www.qualys.com/platform-identification/","Cloud Agent requirements: https://docs.qualys.com/en/ca/getting-started-guide/get_started/ca_requirements.htm","Virtual scanner sizing: https://docs.qualys.com/en/scanner/management/scanner_appliance/sizing.htm"].concat(S.products.includes("tre")?["Patch Management allow-list: https://docs.qualys.com/en/pm/latest/configuration/url_whitelisting.htm"]:[]).concat(S.products.includes("edr")?["EDR Windows prerequisites: https://docs.qualys.com/en/edr/latest/edr_onboarding_for_windows/windows_prerequisites_for_edr.htm"]:[]).concat(S.products.some(x=>["tc","etm","csam","tai"].includes(x))?["AWS connector role: https://docs.qualys.com/en/conn/latest/aws/create_role.htm","Azure connector: https://docs.qualys.com/en/conn/latest/azure/azure_auth_details.htm"]:[])});
  B.push({h:1,text:`${++n}. ${L()?"Contactos":"Contacts"}`});
- const q=[[c.ssa||"Alisson Tibes","Security Solutions Architect",""],[c.ae,"Account Executive",""],[c.tam,"TAM",""]].filter(r=>r[0]).concat(S.qteam.filter(r=>r.name).map(r=>[r.name,r.role,r.email]));
+ const q=qcore().concat(S.qteam.filter(r=>r.name).map(r=>[r.name,r.role,r.email]));
  B.push({table:{head:[t("name"),t("role"),t("email")],rows:q.concat(S.cteam.filter(r=>r.name).map(r=>[r.name,r.role,r.email]))}});
  return B}
 function preEmail(){const c=S.cover,cu=custName(),es=L()===1,first=(S.cteam.find(r=>r.name)||{}).name||"",ln=[];
@@ -591,7 +594,7 @@ function preEmail(){const c=S.cover,cu=custName(),es=L()===1,first=(S.cteam.find
 const fld=(path,label,o={})=>{const v=get(path);const id="f_"+path.replace(/\W/g,"_");
  if(o.opts)return `<label for=${id}>${esc(label)}${o.tag?`<em>${esc(o.tag)}</em>`:""}</label><select id=${id} data-b="${path}">${o.blank?`<option value="">— ${esc(t("sel"))} —</option>`:""}${o.opts.map((x,i)=>`<option value="${esc(o.vals?o.vals[i]:i)}"${String(o.vals?o.vals[i]:i)===String(v)?" selected":""}>${esc(x)}</option>`).join("")}</select>`;
  if(o.area)return `<label for=${id}>${esc(label)}</label><textarea id=${id} data-b="${path}" rows=${o.rows||4} placeholder="${esc(o.ph||"")}">${esc(v)}</textarea>`;
- return `<label for=${id}>${esc(label)}${o.tag?`<em>${esc(o.tag)}</em>`:""}</label><input id=${id} type=${o.type||"text"} data-b="${path}" value="${esc(v)}" placeholder="${esc(o.ph||"")}">`};
+ return `<label for=${id}>${esc(label)}${o.tag?`<em>${esc(o.tag)}</em>`:""}</label><input id=${id} type=${o.type||"text"} data-b="${path}" value="${esc(v)}"${o.ro?" readonly":""} placeholder="${esc(o.ph||"")}">`};
 const box=(path,label,cls="")=>`<label class="chk ${cls}"><input type=checkbox data-c="${path}"${get(path)?" checked":""}><span>${label}</span></label>`;
 function get(path){return path.split(".").reduce((o,k)=>o==null?o:o[k],S)}
 function set(path,v){const ks=path.split(".");let o=S;ks.slice(0,-1).forEach(k=>{if(o[k]==null)o[k]={};o=o[k]});o[ks.at(-1)]=v}
@@ -600,12 +603,12 @@ const people=k=>`<div class=scroll><table class=edit><thead><tr><th>${t("name")}
 const views={
 cover(){const c="cover.";return `<section class=card><small class=eyebrow>${t("cover")}</small><h2>${t("pov")} — ${t("tsp")}</h2>
  <p class=hint>${t("pickhint")}</p><div class=prods>${P.map(p=>`<button class="pchip${S.products.includes(p.id)?" on":""}" data-prod="${p.id}" aria-pressed="${S.products.includes(p.id)}"><b>${esc(p.name)}</b><small>${esc(p.full)}</small><span>${esc(p.tag[L()])}</span></button>`).join("")}</div>
- <div class=grid>${[["customer",{ph:"Acme Corp"}],["domain",{ph:"acme.com"}],["industry",{ph:L()?"Servicios financieros":"Financial services"}],["country",{ph:"LATAM"}],["rvp"],["ae"],["ssa"],["tam"],["owner"],["theme",{ph:"Risk Operations Center"}],["start",{type:"date"}],["end",{type:"date"}],["version"]].map(([k,o])=>`<div>${fld(c+k,t(k),o||{})}</div>`).join("")}
+ <div class=grid>${[["customer",{ph:"Acme Corp"}],["domain",{ph:"acme.com"}],["industry",{ph:L()?"Servicios financieros":"Financial services"}],["country",{ph:"LATAM"}],["rvp",{ro:1}],["ae",{opts:AES.map(x=>x[0]+" · "+x[1]),vals:AES.map(x=>x[0]),blank:1}],["ssa"],["tam",{opts:TAMS.map(x=>x[0]+" · "+x[1]),vals:TAMS.map(x=>x[0]),blank:1}],["owner"],["theme",{ph:"Risk Operations Center"}],["start",{type:"date"}],["end",{type:"date"}],["version"]].map(([k,o])=>`<div>${fld(c+k,t(k),o||{})}</div>`).join("")}
  <div>${fld(c+"footer",t("footer"),{ph:t("confidential")})}</div><div>${fld(c+"status",t("status"),{opts:PSTAT.map(x=>x[L()])})}</div><div>${fld(c+"pod",t("platform"),{opts:PODS,vals:PODS,blank:1})}</div></div></section>
  <section class=card><h3>${t("tplh")}</h3><p class=hint>${t("tplhint")}</p><div class=row><span>${TPL?`<b>✓ ${esc(TPL.name)}</b> <span class=sub>${(TPL.size/1048576).toFixed(1)} MB</span>`:`<span class=sub>${t("tplnone")}</span>`}</span><span><button class=solid id=tplload>${TPL?t("tplrep"):t("tplup")}</button> ${TPL?`<button class=ghost id=tplrm>${t("rm")}</button>`:""}</span></div></section>
  <section class=card><h3>${t("logos")}</h3><p class=hint>${t("logohint")}</p><div class=grid2>${["q","c"].map(k=>{const l=(S.logos||{})[k];return `<div class=logo-up><b>${t(k+"logo")}</b><div class=lprev>${l?`<img alt="" src="${esc(l.d)}">`:"—"}</div><button class=ghost data-up="${k}">${t("upl")}</button> ${l?`<button class=ghost data-rmlogo="${k}">${t("rm")}</button>`:""}</div>`}).join("")}</div></section>
  <section class=card><h3>${t("inc_doc")}</h3><p class=hint>${t("sectionsOn")}</p><div class=chips>${SECS.map(s=>box("secs."+s[0],esc(t(s[1])))).join("")}</div></section>`},
-team(){return `<section class=card><h2>${t("team")}</h2><h3>${t("qteam")}</h3><p class=hint>${esc([S.cover.rvp,S.cover.ae,S.cover.ssa,S.cover.tam].filter(Boolean).join(" · ")||"")}</p>${people("qteam")}<h3>${t("cteam")}</h3>${people("cteam")}</section>`},
+team(){return `<section class=card><h2>${t("team")}</h2><h3>${t("qteam")}</h3><p class=hint>${esc([CM_NAME,S.cover.ae,S.cover.ssa,S.cover.tam].filter(Boolean).join(" · ")||"")}</p>${people("qteam")}<h3>${t("cteam")}</h3>${people("cteam")}</section>`},
 brief(){const dk=new Set(sel().flatMap(p=>p.drv));return `<section class=card><h2>${t("brief")}</h2>${fld("summary",t("summary"),{area:1,rows:6,ph:genSummary()})}<p class=hint>${t("sumhint")}</p>
  <h3>${t("drivers")}</h3><div class=chips>${Object.keys(DRIVERS).map(k=>box("drivers."+k,esc(DRIVERS[k][L()])+(dk.has(k)?" <i>★</i>":""))).join("")}</div>
  <h3>${t("objectives")}</h3><p class=hint>${t("objhint")}</p><ol class=obj>${objectives().map(u=>`<li><b>${esc(u.t)}</b> <span class=pn>${esc(u.p.name)}</span><br>${esc(u.c)}</li>`).join("")||`<li>${t("noProd")}</li>`}</ol></section>`},
@@ -731,7 +734,7 @@ window.__build={buildPre:()=>buildDocx(preModel(),"PoV Prerequisites"),preEmail,
 const RED="E02D27",INK="1D2433",BLUE="1A63D6",PALE="F3F5F9",GREY="5B6474";
 async function buildDocx(blocks,title){blocks=blocks||model();title=title||t("tsp");
  const D=window.docx,{Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,HeadingLevel,AlignmentType,BorderStyle,Footer,Header,PageNumber,ShadingType,PageBreak,LevelFormat}=D;
- const c=S.cover,font="Calibri";
+ const c=S.cover,font="Montserrat";
  const run=(text,o={})=>new TextRun({text:String(text??""),font,...o});
  const cell=(text,o={})=>new TableCell({children:[new Paragraph({children:[run(text,{size:o.size||18,bold:o.bold,color:o.color})]})],shading:o.fill?{type:ShadingType.CLEAR,fill:o.fill,color:"auto"}:undefined,width:o.w?{size:o.w,type:WidthType.PERCENTAGE}:undefined,margins:{top:60,bottom:60,left:90,right:90}});
  const bd={style:BorderStyle.SINGLE,size:4,color:"D5DAE3"};const borders={top:bd,bottom:bd,left:bd,right:bd,insideHorizontal:bd,insideVertical:bd};
@@ -768,7 +771,7 @@ function gradBg(){const cv=document.createElement("canvas");cv.width=1600;cv.hei
  const a=18600000/60000*Math.PI/180,cx=800,cy=450,r=900,g=x.createLinearGradient(cx-Math.cos(a)*r,cy-Math.sin(a)*r,cx+Math.cos(a)*r,cy+Math.sin(a)*r);
  g.addColorStop(0.12,"#0066B2");g.addColorStop(1,"#2E8BE0");x.fillStyle=g;x.fillRect(0,0,1600,900);return cv.toDataURL("image/png")}
 async function buildPptx(){
- const p=new window.PptxGenJS();p.layout="LAYOUT_WIDE";const c=S.cover,F="Arial",R="ED2E26",K="1D2737",G="44536B",BL="1E63D6",LN="E4E8EE",PL="F5F7F9";
+ const p=new window.PptxGenJS();p.layout="LAYOUT_WIDE";const c=S.cover,F="Montserrat",R="ED2E26",K="1D2737",G="44536B",BL="1E63D6",LN="E4E8EE",PL="F5F7F9";
  p.title=`${t("pov")} – ${custName()}`;const cn=custName(),es=L()===1;
  const SA_NAME=c.ssa||"Alisson Tibes",SA_TITLE="Security Solutions Architect";
  const lg=S.logos||{};
@@ -796,7 +799,7 @@ async function buildPptx(){
  // 2 roles
  s=p.addSlide();content(s);s.addText(es?"Socios para el éxito: roles en los equipos":"Partnering for Success: Roles Across Teams",{x:0.5,y:0.35,w:12.3,h:0.55,fontSize:22,color:K,fontFace:F,margin:0});
  qlogo(s,0.9,1.35,0.32);clogo(s,7.6,1.3,2.2,0.42);
- const q=[[c.rvp,"Regional Vice President",""],[c.ae,"Account Executive",""],[SA_NAME,SA_TITLE,""],[c.tam,"TAM",""]].filter(r=>r[0]).concat(S.qteam.filter(r=>r.name).map(r=>[r.name,r.role,r.email]));
+ const q=qcore().concat(S.qteam.filter(r=>r.name).map(r=>[r.name,r.role,r.email]));
  const cu=S.cteam.filter(r=>r.name).map(r=>[r.name,r.role,r.email]);
  const ptab=(rows,x)=>s.addTable([[es?"Miembros":"Members",es?"Roles":"Roles",es?"Contacto":"Contact"].map(h=>({text:h,options:{bold:true,color:"FFFFFF",fill:{color:"6B7585"}}})),...(rows.length?rows:[["","",""]]).map((r,i)=>r.map(x=>({text:x,options:{fill:{color:i%2?"F1F3F6":"E9ECF1"}}})))],{x,y:1.95,w:5.9,fontSize:10.5,fontFace:F,color:K,border:{type:"solid",pt:1,color:"FFFFFF"},rowH:0.34,colW:[2,2.2,1.7]});
  ptab(q,0.5);ptab(cu,6.9);
@@ -919,8 +922,8 @@ async function buildFromTemplate(){
  let s0=find(/Customer Name/);if(s0){const o=mk(s0);repRun(o.d,{"Customer Name":S.cover.customer||(es?"Nombre del cliente":"Customer Name"),"Risk Operations Center":deckTheme(),"Proof of Value":t("pov"),"Erick Ferreira":SA_NAME,"Security Solutions Architect - LATAM":SA_TITLE});addLogo(o,"TextBox 2")}
  // roles
  s0=find(/Partnering for Success/);if(s0){const o=mk(s0);if(es)repRun(o.d,{"Partnering for Success: Roles Across Teams":"Socios para el éxito: roles en los equipos","Members":"Miembros","Members ":"Miembros","Contact":"Contacto","Contact ":"Contacto"});
-  const q=[[c.rvp,"Regional Vice President",""],[c.ae,"Account Executive",""],[SA_NAME,SA_TITLE,""],[c.tam,"TAM",""]].filter(r=>r[0]).concat(S.qteam.filter(r=>r.name).map(r=>[r.name,r.role,r.email]));
-  const cu=S.cteam.filter(r=>r.name).map(r=>[r.name,r.role]);fillTable(o.d,"Table 7",q.length?q:[["","",""]]);fillTable(o.d,"Table 12",cu.length?cu:[["",""],["",""],["",""]]);addLogo(o,"TextBox 1")}
+  const q=qcore().concat(S.qteam.filter(r=>r.name).map(r=>[r.name,r.role,r.email]));
+  const cu=S.cteam.filter(r=>r.name).map(r=>[r.name,r.role]);fillTable(o.d,"Table 7",q.length?q:[["","",""]]);{const g=shp(o.d,"Table 7");const gc=g?[...g.getElementsByTagNameNS(NS.a,"gridCol")]:[];if(gc.length===3){const tot=gc.reduce((n,e)=>n+ +e.getAttribute("w"),0);[0.3,0.31,0.39].forEach((f,i)=>gc[i].setAttribute("w",String(Math.round(tot*f))))}}fillTable(o.d,"Table 12",cu.length?cu:[["",""],["",""],["",""]]);addLogo(o,"TextBox 1")}
  // objectives
  s0=find(/POV Objectives/);if(s0){const o=mk(s0);const ob=objectives().slice(0,5);if(es)repRun(o.d,JT);custTitle(o.d,"Text 2",es?"Objetivos de la PoV":"POV Objectives");
   for(let k=0;k<5;k++){const n=4+4*k,u=ob[k];if(u){setText(o.d,"Text "+(n+2),u.t);setText(o.d,"Text "+(n+3),u.c)}else["Shape "+n,"Text "+(n+1),"Text "+(n+2),"Text "+(n+3)].forEach(x=>rm(o.d,x))}}
@@ -975,6 +978,7 @@ async function buildFromTemplate(){
  // drop media nobody references
  const refs=new Set();for(const f of Object.keys(zip.files).filter(f=>f.endsWith(".rels"))){const x=await zip.file(f).async("string");const base=f.replace(/_rels\/[^/]+$/,"");for(const m of x.matchAll(/Target="([^"]+)"/g)){if(/^https?:/.test(m[1]))continue;const parts=(m[1].startsWith("/")?m[1].slice(1):base+m[1]).split("/");const st=[];parts.forEach(p=>p===".."?st.pop():p&&p!=="."&&st.push(p));refs.add(st.join("/"))}}
  for(const f of Object.keys(zip.files))if(/^ppt\/media\/./.test(f)&&!zip.files[f].dir&&!refs.has(f))zip.remove(f);
+ for(const f of Object.keys(zip.files))if(/^ppt\/(slides|slideLayouts|slideMasters)\/[^/]+\.xml$/.test(f)){let x=await zip.file(f).async("string");x=x.replace(/(<a:latin typeface=")Open Sans Light(")/g,"$1Montserrat Light$2").replace(/(<a:latin typeface=")(Arial|Aptos|Calibri|Open Sans)(")/g,"$1+mn-lt$3").replace(/(<a:latin typeface="\+mn-lt")[^>]*?(\/?>)/g,"$1$2");zip.file(f,x)}
  return await zip.generateAsync({type:"blob",compression:"DEFLATE"});
 }
 
